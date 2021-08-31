@@ -1,0 +1,22 @@
+included:
+  - 01-Values
+  - 02-Collections
+  - 03-Functions
+  - 04-Closures
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - closure_spacing
+  - modifier_order
+force_unwrapping: error
+force_try: error
+force_cast: error
+line_length:
+  warning: 120
+  error: 150
+function_body_length:
+  warning: 40
+  error: 60
+cyclomatic_complexity:
+  warning: 10
+  error: 15
