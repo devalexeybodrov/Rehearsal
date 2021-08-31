@@ -1,8 +1,8 @@
 included:
-  - 01-Values
-  - 02-Collections
-  - 03-Functions
-  - 04-Closures
+  - Sounds
+  - Guests
+  - Timing
+  - Songs
 opt_in_rules:
   - force_unwrapping
   - empty_count

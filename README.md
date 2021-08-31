@@ -1,50 +1,24 @@
-# Swift Basics · Rehearsal room
+# Rehearsal
 
-Small Swift exercises about a band getting ready for a show. Each file runs on its own. Start with the concert poster, then work up to picking a set list.
+I'm learning Swift with a few small problems from band practice. How long does a set take if we stop between songs? Can two people sit next to each other? What happens to a poster if the venue changes?
 
-## First run
+Each file runs on its own. Try this one first.
 
 ```sh
-swift 01-Values/Poster.swift
+swift Timing/RunningTime.swift
 ```
 
-Change the venue or the opening time and run the file again. To check the original examples together, run `./check.sh` from this folder. A Swift toolchain is the only prerequisite.
+The same three songs take 9:25 on the recording and 10:05 live. There are only two breaks. Adding a pause after the last song would throw the answer off by 20 seconds.
 
-## The rehearsal schedule
+### A few things to try
 
-| August | Exercise | Swift |
-| --- | --- | --- |
-| 15 | [Print the poster](01-Values/Poster.swift) | Constants, variables, interpolation |
-| 16 | [Time a song](01-Values/Tempo.swift) | Numeric conversion and remainders |
-| 17 | [Check the mic](01-Values/Soundcheck.swift) | Booleans, ranges and switch |
-| 18 | [Label a take](01-Values/TrackLabel.swift) | Tuples, Unicode and UTF-8 |
-| 19 | [Count in](01-Values/CountIn.swift) | While and repeat-while loops |
-| 20 | [Reorder the set](02-Collections/SetList.swift) | Array mutation and enumeration |
-| 21 | [Check the guest list](02-Collections/GuestList.swift) | Set operations |
-| 22 | [Count requests](02-Collections/Requests.swift) | Dictionary defaults and tie-breaking |
-| 23 | [Find adjacent seats](02-Collections/Seats.swift) | Nested arrays and labeled breaks |
-| 24 | [Add breaks between songs](03-Functions/RunningTime.swift) | Parameters, defaults and return values |
-| 25 | [Read timestamps](03-Functions/Timestamps.swift) | Optional binding and guard |
-| 26 | [Add an encore](03-Functions/Encore.swift) | Variadic parameters and inout |
-| 27 | [Sort the tracks](04-Closures/TrackOrder.swift) | Function arguments and trailing closures |
-| 28 | [Clean up the playlist](04-Closures/Playlist.swift) | flatMap, compactMap, filter, map and reduce |
-| 29 | [Count takes](04-Closures/TakeCounter.swift) | Captured state and nested functions |
-| 30 | [Move the show](04-Closures/CueSheet.swift) | Escaping closures and capture lists |
-| 31 | [Pick a five-minute set](04-Closures/SetBuilder.swift) | Predicates, tuples and a time budget |
+- [Tempo](Sounds/Tempo.swift) — change the BPM and see how long 72 bars take.
+- [Seats](Guests/Seats.swift) — try to find a pair of empty seats without crossing into the next row.
+- [Timestamps](Timing/Timestamps.swift) — `3:14` works. What should happen with `2:70`?
+- [Cue sheet](Songs/CueSheet.swift) — remove `[stage]` from the first closure. Both announcements now use the new room.
 
-## Try a different running order
+Run `./check.sh` to compare all 17 scripts with their expected output.
 
-The last exercise accepts songs in rehearsal order. With a 300-second limit, the 180-second opener leaves exactly enough room for the 120-second closer.
+---
 
-```text
-Static / Daybreak
-On air: 300 sec
-```
-
-Move the 260-second song to the front. Which songs still fit? Try replacing the selection rule with a closure that accepts every track, including the 40-second intro.
-
-## Study dates
-
-A reconstruction of lessons from August 15–31, 2021. The examples target Swift 5.4. Git author dates follow the study calendar. Committer dates show when the reconstruction was made.
-
-Checked with Swift 6.2.4, SwiftFormat 0.64.1 and SwiftLint 0.65.1. The original Swift 5.4 compiler was unavailable for this run.
+Rebuilt from an August 2021 study plan. Author dates follow that plan. Committer dates show the rebuild. Written for Swift 5.4 and checked with Swift 6.2.4.
